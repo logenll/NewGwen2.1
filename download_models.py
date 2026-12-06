@@ -35,7 +35,7 @@ if importlib.util.find_spec("hf_transfer") and importlib.metadata.version("huggi
 import requests  # noqa: E402
 from huggingface_hub import hf_hub_download  # noqa: E402
 
-REPO = "abenzerps/Qwen-Image-2.1-Uncensored-GGUF"
+REPO = "abenzerps/Qwen-Image-2.1-Turbo-Quantized"
 COMFY_ORG_REPO = "Comfy-Org/Qwen-Image-2.1"  # unquantized base + the optional w4a8 encoder
 
 MODELS = {
@@ -43,12 +43,12 @@ MODELS = {
     # UnetLoaderGGUF, *.safetensors through the stock UNETLoader (generate.set_model).
     # The repo also has Q5_K_M / Q6_K; we only expose Q4_0 / Q4_K_M / Q8_0 + unquantized.
     # -- uncensored (main branch)
-    "Q4_0": ("qwen-image-2.1-UC-Q4_0.gguf", REPO, "main", 4.15),
-    "Q4_K_M": ("qwen-image-2.1-UC-Q4_K_M.gguf", REPO, "main", 4.60),
-    "Q8_0": ("qwen-image-2.1-UC-Q8_0.gguf", REPO, "main", 7.59),
-    "BF16": ("qwen-image-2.1-UC-BF16.gguf", REPO, "main", 14.23),
-    "fp8": ("qwen-image-2.1-UC-fp8.safetensors", REPO, "main", 7.12),
-    "int8": ("qwen-image-2.1-UC-int8_convrot.safetensors", REPO, "main", 7.26),
+    "Q4_0": ("qwen-image-2.1-turbo-Q4_0.gguf", REPO, "main", 4.15),
+    "Q4_K_M": ("qwen-image-2.1-turbo-Q4_K_M.gguf", REPO, "main", 4.60),
+    "Q8_0": ("qwen-image-2.1-turbo-Q8_0.gguf", REPO, "main", 7.59),
+    "BF16": ("qwen-image-2.1-turbo-BF16.gguf", REPO, "main", 14.23),
+    "fp8": ("qwen-image-2.1-turbo-fp8.safetensors", REPO, "main", 7.12),
+    "int8": ("qwen-image-2.1-turbo-int8_convrot.safetensors", REPO, "main", 7.26),
     # -- upstream base model
     "base-Q4_0": ("qwen-image-2.1-Q4_0.gguf", REPO, "base", 4.05),
     "base-Q4_K_M": ("qwen-image-2.1-Q4_K_M.gguf", REPO, "base", 4.60),
